@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Việt Nam – Đi một lần, nhớ mãi</title>
+<meta name="description" content="Khám phá vẻ đẹp Việt Nam: vịnh biển, phố cổ, ruộng bậc thang, hang động và ẩm thực.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0aa6b7; --sea-d:#06667a; --leaf:#3cc47c; --lotus:#ff6f91; --sun:#ffc531; --ink:#0c3340; --mist:#f2fbf8;
+  --bg:#f2fbf8; --text:#0c3340; --muted:#4a6b73; --card:rgba(255,255,255,.55); --line:rgba(255,255,255,.7);
+  --shadow:0 18px 50px rgba(6,102,122,.18);
+  --head:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#062a33;--text:#eafaf6;--muted:#a9ccc9;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.18);--shadow:0 18px 50px rgba(0,0,0,.35)}
+}
+:root[data-theme="dark"]{--bg:#062a33;--text:#eafaf6;--muted:#a9ccc9;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.18);--shadow:0 18px 50px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:800}
+.lead{color:var(--muted);max-width:60ch;margin-top:.8rem;font-size:1.05rem}
+section{padding:clamp(64px,10vw,110px) 0}
+
+/* Glass + ánh sáng lướt qua */
+.glass{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  border-radius:24px;box-shadow:var(--shadow)}
+.glass::before{content:"";position:absolute;inset:-20% auto -20% -60%;width:40%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);
+  transform:skewX(-20deg);animation:sweep 6s ease-in-out infinite;pointer-events:none;z-index:2}
+.glass:nth-child(2)::before{animation-delay:1.2s}.glass:nth-child(3)::before{animation-delay:2.4s}
+.glass:nth-child(4)::before{animation-delay:3.6s}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.4),transparent 60%);opacity:.8}
+
+/* Nav */
+header{position:fixed;inset:12px 0 auto;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 22px;border-radius:999px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.2rem;text-decoration:none;display:flex;gap:8px;align-items:center;position:relative;z-index:3}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--lotus);box-shadow:0 0 0 4px rgba(255,111,145,.3)}
+.nav ul{list-style:none;display:flex;gap:26px;padding:0;position:relative;z-index:3}
+.nav ul a{text-decoration:none;font-weight:500;font-size:.95rem;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--sea)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem var(--body);cursor:pointer;
+  text-decoration:none;border:0;border-radius:999px;padding:14px 28px;position:relative;overflow:hidden;
+  transition:transform .25s,box-shadow .25s;z-index:3}
+.btn-main{background:linear-gradient(135deg,var(--lotus),#ff9a62);color:#fff;box-shadow:0 10px 28px rgba(255,111,145,.45)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(255,111,145,.55)}
+.btn-main::before{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:sweep2 3.5s infinite}
+@keyframes sweep2{0%,50%{left:-70%}100%{left:140%}}
+.btn-ghost{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.6);color:#fff;backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.4)}
+.btn-sm{padding:10px 20px;font-size:.9rem}
+.tools{display:flex;gap:10px;align-items:center}
+#theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;position:relative;z-index:3}
+
+/* Hero */
+.hero{min-height:100svh;position:relative;display:grid;align-items:center;color:#fff;padding:120px 0 150px;
+  background:linear-gradient(180deg,#0aa6b7 0%,#35c7b8 38%,#9be7c4 68%,#ffe9a8 100%);overflow:hidden}
+.hero .sun{position:absolute;right:12%;top:16%;width:clamp(120px,18vw,240px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#fff6c9,#ffc531 60%,#ff9a62);box-shadow:0 0 120px 40px rgba(255,197,49,.5);animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px)}}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;text-shadow:0 6px 30px rgba(6,102,122,.35)}
+.hero p{font-size:1.15rem;margin:1.2rem 0 2rem;max-width:46ch;text-shadow:0 2px 12px rgba(6,102,122,.4)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{padding:26px;color:var(--ink);background:rgba(255,255,255,.35);border-color:rgba(255,255,255,.7)}
+.hero-card h3{font-size:1.2rem;margin-bottom:14px;position:relative;z-index:3}
+.hero-card dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;z-index:3}
+.hero-card dt{font-family:var(--head);font-weight:800;font-size:1.9rem;color:var(--sea-d);line-height:1}
+.hero-card dd{font-size:.85rem;color:#1d4c58;margin-top:4px}
+.ridges{position:absolute;left:0;right:0;bottom:-2px;z-index:2;width:100%;height:auto;display:block}
+.ridges .r1{animation:drift 14s ease-in-out infinite alternate}
+.ridges .r2{animation:drift 10s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translateX(-40px)}}
+.bird{position:absolute;z-index:2;font-size:1.6rem;opacity:.9;animation:fly 18s linear infinite}
+.bird:nth-of-type(2){top:30%;animation-duration:24s;animation-delay:-8s}
+@keyframes fly{from{left:-5%;transform:translateY(0)}50%{transform:translateY(-30px)}to{left:105%;transform:translateY(10px)}}
+
+/* Lợi ích */
+.benefits .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px}
+.benefit{padding:28px;transition:transform .3s}
+.benefit:hover{transform:translateY(-6px)}
+.benefit .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:16px;position:relative;z-index:3}
+.benefit h3,.benefit p{position:relative;z-index:3}
+.benefit h3{font-size:1.25rem;margin-bottom:8px}
+.benefit p{color:var(--muted);font-size:.97rem}
+.bg-a{background:linear-gradient(135deg,#bff3ea,#7ddfd0)}.bg-b{background:linear-gradient(135deg,#ffd3de,#ff9fb7)}
+.bg-c{background:linear-gradient(135deg,#fff0b8,#ffd25e)}.bg-d{background:linear-gradient(135deg,#c9f4c8,#7fdc8f)}
+
+/* Tính năng: điểm đến */
+.features{background:linear-gradient(180deg,transparent,rgba(10,166,183,.1),transparent)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 30px}
+.chip{font:500 .95rem var(--body);padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.chip[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea);box-shadow:0 8px 22px rgba(10,166,183,.4)}
+.dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.place{min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;padding:0;border:0;transition:transform .35s,opacity .35s}
+.place:hover{transform:translateY(-6px)}
+.place.hide{display:none}
+.place .art{position:absolute;inset:0}
+.place .info{position:relative;z-index:3;margin:14px;padding:18px 20px;border-radius:18px;background:rgba(6,50,62,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35)}
+.place h3{font-size:1.35rem}
+.place span{font-size:.8rem;opacity:.9}
+.place p{font-size:.92rem;margin-top:6px;opacity:.95}
+.p1 .art{background:linear-gradient(180deg,#7fe0ea,#1c8fa8 55%,#0b5a74)}
+.p2 .art{background:linear-gradient(180deg,#ffd48a,#ff9a62 50%,#e8527a)}
+.p3 .art{background:linear-gradient(180deg,#b9f0d3,#3cc47c 55%,#1c7d58)}
+.p4 .art{background:linear-gradient(180deg,#6b7fd7,#3a4fa8 50%,#1c2a6b)}
+.p5 .art{background:linear-gradient(180deg,#b7ecff,#38c3dd 50%,#ffe28a)}
+.p6 .art{background:linear-gradient(180deg,#ffc2d1,#ff7e9d 50%,#c2386a)}
+.place .art::before{content:attr(data-e);position:absolute;top:20px;right:22px;font-size:3.6rem;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.place .art svg{position:absolute;bottom:0;left:0;width:100%;opacity:.55}
+
+/* CTA */
+.cta{padding:0 0 clamp(64px,10vw,110px)}
+.cta-box{padding:clamp(40px,7vw,80px) clamp(24px,6vw,70px);text-align:center;color:#fff;border:0;
+  background:linear-gradient(135deg,var(--sea) 0%,#2fc6a0 55%,var(--sun) 120%)}
+.cta-box>*{position:relative;z-index:3}
+.cta-box h2{max-width:18ch;margin:0 auto}
+.cta-box p{margin:1rem auto 2rem;max-width:52ch;opacity:.95}
+.mail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mail input{font:1rem var(--body);padding:14px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.3);color:#fff;min-width:min(320px,100%);backdrop-filter:blur(8px)}
+.mail input::placeholder{color:rgba(255,255,255,.85)}
+#msg{margin-top:16px;min-height:1.6em;font-weight:600}
+
+/* FAQ */
+.faq-list{max-width:820px;margin-top:36px;display:grid;gap:14px}
+.qa{border-radius:20px}
+.qa button{width:100%;text-align:left;font:600 1.05rem var(--body);color:var(--text);background:none;border:0;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;position:relative;z-index:3}
+.qa button b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;transition:transform .3s}
+.qa[data-open="true"] button b{transform:rotate(45deg);background:var(--lotus)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s;position:relative;z-index:3}
+.ans>div{overflow:hidden}
+.ans p{padding:0 24px 22px;color:var(--muted)}
+.qa[data-open="true"] .ans{grid-template-rows:1fr}
+
+footer{padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.9rem}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .nav ul{display:none}
+  .hero .sun{right:-30px;top:12%;opacity:.8}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* Mở rộng nội dung */
+.sub{font-size:1.35rem;margin:46px 0 16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:36px}
+.fact{padding:20px 22px}.fact>*{position:relative;z-index:3}
+.fact b{display:block;font-family:var(--head);font-size:1.5rem;color:var(--sea)}
+.fact span{font-size:.9rem;color:var(--muted)}
+.tl{list-style:none;padding:0 0 0 26px;border-left:3px solid var(--sea);display:grid;gap:22px;max-width:780px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-36px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--lotus);border:3px solid var(--bg)}
+.tl b{font-family:var(--head);font-size:1.1rem}.tl p{color:var(--muted);font-size:.96rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:36px}
+.col{padding:28px}.col>*{position:relative;z-index:3}
+.col h3{font-size:1.5rem}.col .tag{color:var(--sea);font-weight:600;font-size:.9rem;margin:4px 0 12px}
+.col ul{padding-left:18px;color:var(--muted);font-size:.95rem;display:grid;gap:6px}
+.col strong{color:var(--text)}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:30px}
+.dish{padding:20px 22px}.dish>*{position:relative;z-index:3}
+.dish h3{font-size:1.1rem}.dish small{color:var(--lotus);font-weight:600}.dish p{font-size:.92rem;color:var(--muted);margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tags span{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.9rem;backdrop-filter:blur(8px)}
+.tbl{overflow-x:auto;margin-top:20px;padding:6px 10px}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px;position:relative;z-index:3;font-size:.95rem}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--head)}.tbl td{color:var(--muted)}.tbl td:first-child{color:var(--text);font-weight:600}
+
+.detail{display:grid;grid-template-columns:minmax(170px,250px) 1fr;margin-top:4px}
+.detail .pic{display:grid;place-items:center;font-size:5.2rem;min-height:200px;position:relative;z-index:3}
+.detail .body{padding:28px 30px;position:relative;z-index:3;animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.detail h3{font-size:1.9rem;margin-bottom:14px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.meta div{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.meta dt{font-size:.8rem;color:var(--sea);font-weight:600}.meta dd{font-size:.93rem;margin-top:2px}
+.detail p.d{color:var(--muted);max-width:68ch}
+.detail h4{font-family:var(--head);margin:16px 0 6px;font-size:1rem}
+.detail ul{padding-left:18px;color:var(--muted);font-size:.94rem;display:grid;gap:4px}
+.detail .go{margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(255,197,49,.22);font-size:.93rem}
+.chips.sm{margin:10px 0 18px}
+@media (max-width:700px){.detail{grid-template-columns:1fr}.detail .pic{min-height:130px;font-size:4rem}}
+
+.card{padding:0}
+.card .ph{position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:3.6rem;overflow:hidden;z-index:3}
+.card .ph img,.detail .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .tx{padding:18px 20px 20px;position:relative;z-index:3}
+.card .tx p{font-size:.93rem;color:var(--muted);margin-top:6px}
+.card details{margin-top:12px}
+.card summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--sea);list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:" +"}.card details[open] summary::after{content:" −"}
+.card dl{display:grid;gap:10px;margin-top:10px;animation:pop .35s}
+.card dt{font-weight:600;font-size:.82rem;color:var(--lotus)}
+.card dd{font-size:.92rem;color:var(--muted);margin:0}
+.dishes.big{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.detail .pic{overflow:hidden}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav class="nav glass" aria-label="Điều hướng chính">
+      <a class="logo" href="#top"><i></i>Việt Nam</a>
+      <ul>
+        <li><a href="#loi-ich">Vì sao nên đến</a></li>
+        <li><a href="#tong-quan">Tổng quan</a></li>
+        <li><a href="#diem-den">Điểm đến</a></li>
+        <li><a href="#am-thuc">Ẩm thực</a></li>
+        <li><a href="#van-hoa">Văn hóa</a></li>
+        <li><a href="#thuc-te">Thực tế</a></li>
+        <li><a href="#bat-dau">Lên kế hoạch</a></li>
+        <li><a href="#faq">Hỏi đáp</a></li>
+      </ul>
+      <div class="tools">
+        <button id="theme" aria-label="Đổi giao diện sáng/tối">🌙</button>
+        <a class="btn btn-main btn-sm" href="#bat-dau">Nhận cẩm nang</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" style="padding-top:120px">
+  <div class="sun" aria-hidden="true"></div>
+  <span class="bird" aria-hidden="true" style="top:22%">🕊️</span>
+  <span class="bird" aria-hidden="true">🕊️</span>
+  <div class="wrap">
+    <div>
+      <h1>Một đất nước dài như dải lụa, đẹp như bức tranh.</h1>
+      <p>Từ vịnh xanh ngọc, phố đèn lồng đến ruộng bậc thang vàng óng, Việt Nam đang chờ bạn bước vào câu chuyện của mình.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="#diem-den">Khám phá ngay</a>
+        <a class="btn btn-ghost" href="#loi-ich">Vì sao là Việt Nam?</a>
+      </div>
+    </div>
+    <aside class="glass hero-card" aria-label="Việt Nam trong vài con số">
+      <h3>Việt Nam trong một cái nhìn</h3>
+      <dl>
+        <div><dt>3.260 km</dt><dd>bờ biển trải dài</dd></div>
+        <div><dt>54</dt><dd>dân tộc anh em</dd></div>
+        <div><dt>3 miền</dt><dd>Bắc, Trung, Nam</dd></div>
+        <div><dt>UNESCO</dt><dd>nhiều di sản thế giới</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <svg class="ridges" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path class="r1" d="M-40 140 Q120 40 260 120 T520 100 T800 130 T1100 70 T1500 120 V220 H-40Z" fill="#3cc47c" opacity=".55"/>
+    <path class="r2" d="M-40 170 Q160 90 320 160 T640 150 T960 175 T1260 120 T1500 165 V220 H-40Z" fill="#1fa86a" opacity=".8"/>
+    <path d="M0 200 Q360 160 720 200 T1440 190 V220 H0Z" fill="var(--bg)"/>
+  </svg>
+</section>
+
+<!-- LỢI ÍCH -->
+<section class="benefits" id="loi-ich">
+  <div class="wrap">
+    <h2 class="rv">Vì sao nên đến Việt Nam?</h2>
+    <p class="lead rv">Bốn lý do khiến du khách đến một lần rồi muốn quay lại.</p>
+    <div class="grid">
+      <article class="glass benefit rv"><div class="ico bg-a">🏞️</div><h3>Thiên nhiên đa dạng</h3><p>Biển, núi, hang động, đồng bằng và cao nguyên cùng nằm trên một lộ trình. Mỗi vài giờ bay hoặc tàu, cảnh sắc lại đổi khác.</p></article>
+      <article class="glass benefit rv"><div class="ico bg-b">🍜</div><h3>Ẩm thực khó quên</h3><p>Phở, bún chả, bánh mì, cao lầu, cà phê trứng. Món ngon nằm ngay vỉa hè, giá thân thiện với mọi ngân sách.</p></article>
+      <article class="glass benefit rv"><div class="ico bg-c">🤝</div><h3>Con người hiếu khách</h3><p>Một nụ cười, một ly trà đá, một lời chỉ đường tận tình. Du khách thường nhớ người Việt không kém nhớ phong cảnh.</p></article>
+      <article class="glass benefit rv"><div class="ico bg-d">🏮</div><h3>Văn hóa sống động</h3><p>Lễ hội, làng nghề, nhã nhạc cung đình, chợ nổi: lịch sử ngàn năm vẫn hiện diện trong đời sống hằng ngày.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- TỔNG QUAN + LỊCH SỬ + BA MIỀN -->
+<section id="tong-quan">
+  <div class="wrap">
+    <h2 class="rv">Việt Nam là một đất nước thế nào?</h2>
+    <p class="lead rv">Nằm ở Đông Nam Á, Việt Nam có hình chữ S, một bên là biển Đông, bên kia giáp Trung Quốc, Lào và Campuchia.</p>
+    <div class="facts">
+      <div class="glass fact rv"><b>Hà Nội</b><span>Thủ đô. TP.HCM là thành phố đông dân nhất</span></div>
+      <div class="glass fact rv"><b>Hơn 100 triệu</b><span>dân, đứng trong nhóm đông dân nhất châu Á</span></div>
+      <div class="glass fact rv"><b>~331.000 km²</b><span>diện tích, trải dài hơn 1.600 km Bắc – Nam</span></div>
+      <div class="glass fact rv"><b>Tiếng Việt</b><span>viết bằng chữ Quốc ngữ, dùng chữ Latinh có dấu</span></div>
+      <div class="glass fact rv"><b>Đồng (VND)</b><span>đơn vị tiền tệ, thường tính bằng nghìn đồng</span></div>
+      <div class="glass fact rv"><b>UTC+7</b><span>một múi giờ cho cả nước, không đổi giờ theo mùa</span></div>
+      <div class="glass fact rv"><b>220V</b><span>điện, ổ cắm hai chấu tròn hoặc dẹt (nên mang đầu chuyển)</span></div>
+      <div class="glass fact rv"><b>+84</b><span>mã quốc gia điện thoại</span></div>
+    </div>
+
+    <h3 class="sub rv">Hành trình lịch sử qua các mốc lớn</h3>
+    <ol class="tl rv">
+      <li><b>Thời Hùng Vương – Văn Lang, Âu Lạc</b><p>Buổi đầu dựng nước gắn với truyền thuyết Lạc Long Quân – Âu Cơ và nền văn minh lúa nước, trống đồng Đông Sơn.</p></li>
+      <li><b>Năm 1010: dời đô về Thăng Long</b><p>Vua Lý Thái Tổ chọn vùng đất nay là Hà Nội làm kinh đô. Thăng Long tồn tại và phát triển hơn nghìn năm.</p></li>
+      <li><b>Thế kỷ 13: ba lần chống quân Mông – Nguyên</b><p>Nhà Trần với Hưng Đạo Đại Vương ghi dấu những chiến thắng nổi tiếng trên sông Bạch Đằng.</p></li>
+      <li><b>Năm 1802: nhà Nguyễn, kinh đô Huế</b><p>Triều đại phong kiến cuối cùng để lại Đại Nội, lăng tẩm và nhã nhạc cung đình.</p></li>
+      <li><b>Ngày 2/9/1945: Tuyên ngôn Độc lập</b><p>Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn tại Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.</p></li>
+      <li><b>Năm 1975: đất nước thống nhất</b><p>Hai miền Bắc – Nam liền một dải, mở ra thời kỳ xây dựng lại sau chiến tranh.</p></li>
+      <li><b>Năm 1986: Đổi Mới</b><p>Chính sách mở cửa đưa Việt Nam từ nền kinh tế khó khăn thành một điểm đến, nơi sản xuất và du lịch năng động của khu vực.</p></li>
+    </ol>
+
+    <h3 class="sub rv">Ba miền, ba tính cách</h3>
+    <div class="cols">
+      <article class="glass col rv"><h3>Miền Bắc</h3><p class="tag">Bốn mùa rõ rệt, nét thanh lịch</p>
+        <ul><li><strong>Khí hậu:</strong> mùa đông lạnh (vùng núi có thể rất lạnh), hè nóng ẩm, thu và xuân dễ chịu.</li><li><strong>Nơi nên đến:</strong> Hà Nội, Hạ Long, Ninh Bình, Sa Pa, Hà Giang, Mộc Châu.</li><li><strong>Đặc sản:</strong> phở, bún chả, bánh cuốn, chả cá, cốm làng Vòng.</li><li><strong>Nét riêng:</strong> phố cổ 36 phố phường, múa rối nước, quan họ, ca trù.</li></ul></article>
+      <article class="glass col rv"><h3>Miền Trung</h3><p class="tag">Biển dài, di sản dày, đậm đà vị cay</p>
+        <ul><li><strong>Khí hậu:</strong> nắng nhiều, mùa mưa bão thường vào khoảng tháng 9 đến tháng 12.</li><li><strong>Nơi nên đến:</strong> Phong Nha, Huế, Đà Nẵng, Hội An, Mỹ Sơn, Quy Nhơn, Nha Trang.</li><li><strong>Đặc sản:</strong> bún bò Huế, mì Quảng, cao lầu, bánh bèo, nem lụi.</li><li><strong>Nét riêng:</strong> cung đình Huế, đèn lồng Hội An, tháp Chăm, đèo Hải Vân.</li></ul></article>
+      <article class="glass col rv"><h3>Miền Nam</h3><p class="tag">Nắng ấm quanh năm, phóng khoáng</p>
+        <ul><li><strong>Khí hậu:</strong> hai mùa: mưa (khoảng tháng 5 đến tháng 10) và khô.</li><li><strong>Nơi nên đến:</strong> TP.HCM, đồng bằng sông Cửu Long, Phú Quốc, Côn Đảo, Đà Lạt (cao nguyên mát mẻ).</li><li><strong>Đặc sản:</strong> hủ tiếu, cơm tấm, bánh xèo, lẩu mắm, trái cây nhiệt đới.</li><li><strong>Nét riêng:</strong> nhịp sống sôi động, chợ nổi, đờn ca tài tử.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- TÍNH NĂNG: ĐIỂM ĐẾN -->
+<section class="features" id="diem-den">
+  <div class="wrap">
+    <h2 class="rv">Những nơi khiến bạn muốn xách vali lên</h2>
+    <p class="lead rv">Chọn miền bạn tò mò để xem gợi ý.</p>
+    <div class="chips" role="group" aria-label="Lọc theo miền">
+      <button class="chip" aria-pressed="true" data-f="all">Tất cả</button>
+      <button class="chip" aria-pressed="false" data-f="bac">Miền Bắc</button>
+      <button class="chip" aria-pressed="false" data-f="trung">Miền Trung</button>
+      <button class="chip" aria-pressed="false" data-f="nam">Miền Nam</button>
+    </div>
+    <div class="dest">
+      <article class="glass place p1" data-r="bac"><div class="art" data-e="⛵"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 120V70l40-40 30 40 50-60 40 70 60-50 50 60 60-40 70 50v70z" fill="#04384a"/></svg></div>
+        <div class="info"><h3>Vịnh Hạ Long</h3><span>Quảng Ninh · Miền Bắc</span><p>Gần 2.000 đảo đá vôi nhô lên từ làn nước ngọc bích. Đi du thuyền, chèo kayak, ngủ đêm trên vịnh.</p></div></article>
+      <article class="glass place p3" data-r="bac"><div class="art" data-e="🌾"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 100Q50 60 100 80T200 60T300 80T400 50V120H0z" fill="#0f5f42"/><path d="M0 115Q60 85 120 100T240 85T400 105V120H0z" fill="#0b4a34"/></svg></div>
+        <div class="info"><h3>Sa Pa</h3><span>Lào Cai · Miền Bắc</span><p>Ruộng bậc thang nhuộm vàng mùa lúa chín, bản làng người H’Mông, người Dao trong sương sớm.</p></div></article>
+      <article class="glass place p4" data-r="trung"><div class="art" data-e="🔦"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 120V80q50-50 100-10t100-20 100 30 100-20v60z" fill="#10194a"/></svg></div>
+        <div class="info"><h3>Phong Nha – Kẻ Bàng</h3><span>Quảng Bình · Miền Trung</span><p>Vương quốc hang động, nơi có Sơn Đoòng, một trong những hang lớn nhất thế giới. Dành cho người mê phiêu lưu.</p></div></article>
+      <article class="glass place p2" data-r="trung"><div class="art" data-e="🏮"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 120V85h40V65h30v20h40V55h30v30h50V70h40v15h50V60h40v25h80v35z" fill="#7a1f45"/></svg></div>
+        <div class="info"><h3>Hội An</h3><span>Quảng Nam · Miền Trung</span><p>Phố cổ đèn lồng bên sông Hoài. Mặc áo dài may đo, học nấu cao lầu, thả hoa đăng buổi tối.</p></div></article>
+      <article class="glass place p5" data-r="trung"><div class="art" data-e="👑"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 120V90q100-40 200 0t200-10v40z" fill="#c78a1a"/></svg></div>
+        <div class="info"><h3>Huế</h3><span>Thừa Thiên Huế · Miền Trung</span><p>Cố đô với Đại Nội, lăng tẩm bên sông Hương và tà áo dài tím, kèm ẩm thực cung đình tinh tế.</p></div></article>
+      <article class="glass place p6" data-r="nam"><div class="art" data-e="🛶"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 100Q100 80 200 100T400 90V120H0z" fill="#8a1d54"/></svg></div>
+        <div class="info"><h3>Đồng bằng sông Cửu Long</h3><span>Miền Nam</span><p>Chợ nổi lúc bình minh, vườn trái cây trĩu quả, chèo xuồng len lỏi giữa rừng dừa nước.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ẨM THỰC -->
+<section id="am-thuc">
+  <div class="wrap">
+    <h2 class="rv">Ăn gì ở Việt Nam?</h2>
+    <p class="lead rv">Ẩm thực Việt cân bằng chua, cay, mặn, ngọt, nhiều rau thơm và nước chấm. Bấm “Xem chi tiết” trên từng món để biết nguyên liệu, cách ăn và nơi nên thử.</p>
+    <div class="dishes big" id="dishGrid"></div>
+    <p class="lead rv" style="margin-top:28px">Mẹo nhỏ: thấy quán đông người địa phương là dấu hiệu tốt. Ăn chay, dị ứng hay không ăn cay, bạn có thể nói rõ khi gọi món hoặc nhờ ứng dụng dịch.</p>
+  </div>
+</section>
+
+<!-- VĂN HÓA -->
+<section id="van-hoa" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Văn hóa, lễ hội và di sản</h2>
+    <p class="lead rv">Việt Nam có 54 dân tộc cùng sinh sống, mỗi dân tộc mang theo ngôn ngữ, trang phục và lễ hội riêng.</p>
+    <h3 class="sub rv">Lễ hội đáng chú ý</h3>
+    <div class="dishes big" id="fesGrid"></div>
+    <h3 class="sub rv">Nghệ thuật truyền thống</h3>
+    <p class="lead rv">Chọn từng loại hình để xem nguồn gốc, thời gian ra đời và nơi trải nghiệm.</p>
+    <div class="chips sm" id="artTabs" role="group" aria-label="Chọn nghệ thuật truyền thống"></div>
+    <div class="glass detail" id="artPanel" aria-live="polite"></div>
+    <h3 class="sub rv">Tám di sản thế giới được UNESCO ghi danh</h3>
+    <p class="lead rv">Chọn một di sản để xem năm ghi danh, lịch sử hình thành và điều nên làm khi đến.</p>
+    <div class="chips sm" id="herTabs" role="group" aria-label="Chọn di sản thế giới"></div>
+    <div class="glass detail" id="herPanel" aria-live="polite"></div>
+    <h3 class="sub rv">Ứng xử giúp bạn được quý mến</h3>
+    <div class="cols">
+      <article class="glass col rv"><ul><li>Ăn mặc kín đáo, cởi giày khi vào nhà và nhiều đền chùa.</li><li>Dùng hai tay khi trao hoặc nhận đồ với người lớn tuổi.</li><li>Không cắm đũa thẳng đứng vào bát cơm, vì giống cúng người đã mất.</li><li>Hỏi trước khi chụp ảnh người dân, nhất là ở bản làng.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- THỰC TẾ -->
+<section id="thuc-te" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Chuẩn bị cho chuyến đi</h2>
+    <p class="lead rv">Những điều thực tế nhất để bạn yên tâm lên kế hoạch.</p>
+    <h3 class="sub rv">Mùa nào đi đâu?</h3>
+    <div class="glass tbl rv"><table><thead><tr><th>Vùng</th><th>Đẹp nhất</th><th>Cần lưu ý</th></tr></thead><tbody>
+      <tr><td>Hà Nội, Hạ Long, Ninh Bình</td><td>Tháng 9 – 11, tháng 3 – 4</td><td>Mùa đông se lạnh, hè nóng ẩm</td></tr>
+      <tr><td>Sa Pa, Hà Giang</td><td>Tháng 9 – 10 (lúa chín), tháng 3 – 5</td><td>Sương mù, đường đèo, mưa lớn giữa hè</td></tr>
+      <tr><td>Huế, Đà Nẵng, Hội An</td><td>Tháng 2 – 8</td><td>Mưa bão cuối năm, có thể ngập phố cổ</td></tr>
+      <tr><td>Nha Trang, Quy Nhơn</td><td>Tháng 1 – 8</td><td>Mưa nhiều vào cuối năm</td></tr>
+      <tr><td>TP.HCM, miền Tây</td><td>Tháng 11 – 4</td><td>Mùa mưa thường chiều tối, mưa nhanh rồi tạnh</td></tr>
+      <tr><td>Đà Lạt</td><td>Tháng 11 – 3</td><td>Se lạnh buổi sáng và tối</td></tr>
+      <tr><td>Phú Quốc, Côn Đảo</td><td>Tháng 11 – 4</td><td>Biển động trong mùa mưa</td></tr>
+    </tbody></table></div>
+    <h3 class="sub rv">Lộ trình mẫu</h3>
+    <div class="cols">
+      <article class="glass col rv"><h3>7 ngày</h3><p class="tag">Phương Bắc cổ kính</p><ul><li>Hà Nội: 2 ngày</li><li>Vịnh Hạ Long: 2 ngày</li><li>Ninh Bình (Tràng An, Tam Cốc): 1 ngày</li><li>Sa Pa: 2 ngày</li></ul></article>
+      <article class="glass col rv"><h3>10 ngày</h3><p class="tag">Bắc đến Trung rồi vào Nam</p><ul><li>Hà Nội và Ninh Bình: 3 ngày</li><li>Huế: 2 ngày</li><li>Hội An và Đà Nẵng: 3 ngày</li><li>Bay vào TP.HCM: 2 ngày</li></ul></article>
+      <article class="glass col rv"><h3>14 ngày</h3><p class="tag">Xuyên Việt</p><ul><li>Hà Nội, Hạ Long, Ninh Bình: 5 ngày</li><li>Phong Nha, Huế, Hội An: 5 ngày</li><li>Đà Lạt hoặc Nha Trang: 2 ngày</li><li>TP.HCM và miền Tây: 2 ngày</li></ul></article>
+    </div>
+    <h3 class="sub rv">Thông tin cần biết</h3>
+    <div class="dishes big" id="infoGrid"></div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="bat-dau">
+  <div class="wrap">
+    <div class="glass cta-box rv">
+      <h2>Sẵn sàng viết trang đầu cho chuyến đi của bạn?</h2>
+      <p>Nhận cẩm nang miễn phí với lộ trình gợi ý, mùa đẹp nhất từng miền và mẹo di chuyển cho người lần đầu đến Việt Nam.</p>
+      <div class="mail">
+        <input id="email" type="email" placeholder="Email của bạn" aria-label="Email của bạn" autocomplete="email">
+        <button class="btn btn-main" id="send" type="button">Nhận cẩm nang</button>
+      </div>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Câu hỏi thường gặp</h2>
+    <div class="faq-list">
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Thời điểm nào đẹp nhất để đến Việt Nam?<b>+</b></button><div class="ans"><div><p>Mỗi miền có mùa đẹp riêng. Miền Bắc dễ chịu vào thu và xuân, miền Trung đẹp từ tháng 2 đến tháng 8, miền Nam mát khô từ tháng 11 đến tháng 4. Bạn có thể ghép lộ trình theo thời tiết từng nơi.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Tôi có cần xin visa không?<b>+</b></button><div class="ans"><div><p>Điều này tùy quốc tịch. Một số nước được miễn thị thực trong thời gian nhất định, còn lại có thể xin thị thực điện tử (e-visa). Quy định thay đổi theo thời gian, hãy kiểm tra cổng thông tin chính thức của Việt Nam trước khi đặt vé.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Đi lại giữa các vùng có dễ không?<b>+</b></button><div class="ans"><div><p>Khá dễ. Có nhiều chuyến bay nội địa, tàu hỏa Bắc – Nam, xe giường nằm và ứng dụng gọi xe quen thuộc. Các thành phố lớn đều có sân bay quốc tế hoặc nối chuyến thuận tiện.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Chi phí du lịch có đắt không?<b>+</b></button><div class="ans"><div><p>Việt Nam được nhiều du khách đánh giá là điểm đến dễ chi tiêu. Bạn có thể ăn đường phố, ở nhà nghỉ gia đình hoặc chọn resort cao cấp. Ngân sách linh hoạt theo phong cách bạn thích.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Tôi không nói được tiếng Việt, có sao không?<b>+</b></button><div class="ans"><div><p>Không sao. Ở khu du lịch, nhiều người nói được tiếng Anh cơ bản, thực đơn thường có hình ảnh. Biết vài câu như “xin chào” và “cảm ơn” sẽ khiến mọi người rất vui.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Tôi nên ở lại bao lâu?<b>+</b></button><div class="ans"><div><p>Tối thiểu 7 ngày cho một vùng, khoảng 10 đến 14 ngày để đi qua cả ba miền. Đừng nhồi quá nhiều điểm: khoảng cách Bắc – Nam rất xa, đi chậm sẽ thấy nhiều hơn.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Thanh toán và tiền tệ ra sao?<b>+</b></button><div class="ans"><div><p>Đơn vị là đồng (VND). Hàng quán nhỏ, chợ và taxi thường dùng tiền mặt, trung tâm thương mại và khách sạn nhận thẻ. Nên mang theo ít tiền lẻ và kiểm tra tỷ giá trước khi đổi.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Ăn đường phố có an toàn không?<b>+</b></button><div class="ans"><div><p>Phần lớn là an toàn nếu bạn chọn quán đông khách, món nấu mới, nóng. Nếu bụng nhạy cảm, hãy bắt đầu từ món nhẹ và tránh đá hoặc nước không rõ nguồn gốc.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Có phù hợp đi cùng trẻ em hoặc người lớn tuổi không?<b>+</b></button><div class="ans"><div><p>Rất phù hợp. Các điểm như Hội An, Đà Nẵng, Phú Quốc, Đà Lạt có hạ tầng thân thiện gia đình. Với người lớn tuổi, nên chọn lịch trình ít di chuyển và tránh mùa nóng hoặc mưa bão.</p></div></div></div>
+      <div class="glass qa rv" data-open="false"><button aria-expanded="false">Tôi là người Việt, vì sao nên đi du lịch trong nước?<b>+</b></button><div class="ans"><div><p>Vì mỗi vùng có một Việt Nam khác, từ món ăn, giọng nói đến cảnh sắc. Đi để hiểu quê hương, ủng hộ làng nghề, và thường tiết kiệm hơn nhiều so với đi xa.</p></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Làm với tình yêu dành cho Việt Nam. Hẹn gặp bạn trên những nẻo đường đất nước.</div>
+</footer>
+
+<script>
+// Hiệu ứng ánh sáng theo con trỏ trên kính
+document.querySelectorAll('.glass').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+// Hiện dần khi cuộn
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+
+// Lọc điểm đến
+const chips=document.querySelectorAll('.chip'),places=document.querySelectorAll('.place');
+chips.forEach(c=>c.addEventListener('click',()=>{
+  chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
+  places.forEach(p=>p.classList.toggle('hide',c.dataset.f!=='all'&&p.dataset.r!==c.dataset.f));
+}));
+
+// FAQ
+document.querySelectorAll('.qa').forEach(q=>{
+  const b=q.querySelector('button');
+  b.addEventListener('click',()=>{
+    const open=q.dataset.open==='true';
+    q.dataset.open=!open;b.setAttribute('aria-expanded',!open);
+  });
+});
+
+// Form email
+document.getElementById('send').addEventListener('click',()=>{
+  const v=document.getElementById('email').value.trim(),m=document.getElementById('msg');
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent='Cảm ơn bạn! Cẩm nang sẽ được gửi tới '+v+'.'}
+  else{m.textContent='Email chưa đúng định dạng. Hãy kiểm tra và thử lại.'}
+});
+
+
+
+const IMG='images/';
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const DISHES=[
+{n:"Phở",e:"🍜",r:"Hà Nội",c:"#ffe9a8,#ff9a62",s:"Bánh phở mềm trong nước dùng hầm xương nhiều giờ, thường ăn buổi sáng.",v:"Bánh phở, thịt bò (tái, chín, nạm, gân) hoặc gà. Nước dùng ninh xương cùng hành nướng, gừng nướng, quế, hồi, thảo quả, vị ngọt thanh và thơm.",a:"Nếm nước trước khi thêm gia vị. Bóp chút chanh, thêm ớt, hành, quẩy. Phở Bắc thường ít rau hơn phở miền Nam, miền Nam hay kèm giá và rau thơm.",w:"Các quán phở lâu năm ở phố cổ Hà Nội, hoặc quán đông người địa phương lúc sáng sớm."},
+{n:"Bún chả",e:"🥢",r:"Hà Nội",c:"#ffd48a,#c2386a",s:"Chả thịt nướng than hoa ăn cùng bún và nước mắm chua ngọt.",v:"Thịt heo ướp nướng thành chả viên và chả miếng, nước mắm pha chua ngọt có đu đủ xanh, cà rốt, tỏi ớt. Ăn kèm bún, rau sống, thường thêm nem cua bể.",a:"Nhúng bún vào bát nước chấm có chả, gắp rau cùng ăn. Hợp bữa trưa.",w:"Phố cổ và các quán nướng than khói thơm đầu giờ trưa ở Hà Nội."},
+{n:"Bún bò Huế",e:"🌶️",r:"Huế",c:"#ffc2a8,#e8527a",s:"Nước dùng đậm sả, mắm ruốc và ớt, sợi bún to tròn.",v:"Bún sợi to, thịt bò, giò heo, chả cua, huyết. Nước dùng nấu từ xương, sả và mắm ruốc nên thơm đặc trưng, cay vừa.",a:"Ăn kèm rau sống: bắp chuối bào, giá, rau muống chẻ, chanh, ớt tương.",w:"Quán bún bò bình dân ở Huế vào buổi sáng."},
+{n:"Mì Quảng",e:"🍲",r:"Quảng Nam, Đà Nẵng",c:"#fff0b8,#ffc531",s:"Sợi mì dày, ít nước, vị đậm, rắc đậu phộng và bánh tráng nướng.",v:"Sợi mì dẹt vàng, tôm, thịt heo hoặc gà, nước nhân sền sệt, đậu phộng rang, rau sống. Phần nước ít hơn nhiều so với phở hay bún.",a:"Trộn đều, bẻ bánh tráng nướng vào ăn cho giòn, thêm ớt và chanh.",w:"Quán mì Quảng ở Hội An, Đà Nẵng và Tam Kỳ."},
+{n:"Cao lầu",e:"🍝",r:"Hội An",c:"#e6d2b0,#8a6b3a",s:"Món gắn liền với Hội An, sợi mì dai màu hơi vàng sẫm.",v:"Sợi mì dai làm theo cách truyền thống, thịt xíu, tóp mỡ giòn, ít nước sốt đậm đà, ăn cùng rau sống vùng Trà Quế.",a:"Trộn đều và ăn nóng, nên kết hợp với một ly nước mía hoặc trà.",w:"Các quán lâu đời trong phố cổ Hội An."},
+{n:"Bánh mì",e:"🥖",r:"Cả nước",c:"#ffe28a,#e8a15a",s:"Ổ bánh giòn rụm, nhân phong phú, vừa rẻ vừa ngon.",v:"Vỏ giòn, ruột xốp; nhân gồm pate, thịt nguội, chả, trứng ốp la, đồ chua, dưa leo, ngò, ớt. Mỗi vùng có công thức riêng.",a:"Ăn ngay khi còn nóng giòn. Có thể xin bớt ớt hoặc ngò nếu không quen.",w:"Hội An, Sài Gòn, Hà Nội đều có tiệm nổi tiếng."},
+{n:"Cơm tấm",e:"🍚",r:"Sài Gòn",c:"#ffd3b0,#d98c3a",s:"Cơm từ hạt gạo tấm với sườn nướng thơm lừng.",v:"Cơm tấm dẻo, sườn nướng, bì, chả trứng, mỡ hành, đồ chua, nước mắm pha chua ngọt.",a:"Rưới nước mắm lên cơm và ăn cùng đồ chua cho đỡ ngán.",w:"Quán cơm tấm đông khách ở TP.HCM, ăn sáng hoặc trưa."},
+{n:"Hủ tiếu",e:"🍲",r:"Miền Nam",c:"#fff6c9,#ffc531",s:"Sợi hủ tiếu trong nước dùng ngọt thanh, ăn nước hoặc khô.",v:"Sợi hủ tiếu dai, nước dùng xương heo, tôm, thịt bằm, gan, trứng cút. Bản khô có nước dùng đựng riêng.",a:"Thêm giá, hẹ, chanh, ớt, tương đen tùy thích.",w:"Sài Gòn, Mỹ Tho, Sa Đéc."},
+{n:"Bánh xèo",e:"🥞",r:"Miền Nam, miền Trung",c:"#fff0b8,#ff9a62",s:"Vỏ bánh vàng giòn, nhân tôm thịt giá, cuốn rau sống chấm nước mắm.",v:"Bột gạo pha nghệ, nhân tôm, thịt, giá; tiếng “xèo” khi đổ bột vào chảo nóng là nguồn gốc tên gọi.",a:"Cắt miếng, cuốn với bánh tráng, rau cải, rau thơm rồi chấm nước mắm chua ngọt.",w:"Miền Tây, Đà Nẵng, Quy Nhơn."},
+{n:"Gỏi cuốn",e:"🌯",r:"Cả nước",c:"#d9f7e0,#3cc47c",s:"Cuốn tươi mát với tôm, thịt, bún và rau thơm.",v:"Bánh tráng mỏng gói tôm, thịt luộc, bún, xà lách, rau thơm, chấm tương đậu phộng hoặc nước mắm.",a:"Ăn lạnh, hợp ngày nóng hoặc món khai vị.",w:"Nhà hàng và quán ăn trên cả nước."},
+{n:"Cà phê Việt",e:"☕",r:"Cả nước",c:"#e6c9a8,#6b3f22",s:"Cà phê phin đậm đà, thêm sữa đặc, đá hoặc trứng, muối.",v:"Chủ yếu cà phê robusta pha phin. Cà phê sữa đá, cà phê trứng (Hà Nội), cà phê muối (Huế), bạc xỉu (Sài Gòn). Việt Nam là một trong những nước xuất khẩu cà phê lớn nhất thế giới.",a:"Chờ cà phê nhỏ giọt chậm rãi, ngồi ghế nhựa ngắm phố là cách thưởng thức đúng chất.",w:"Hà Nội, Sài Gòn, Đà Lạt, Buôn Ma Thuột."}
+];
+const FES=[
+{n:"Tết Nguyên đán",e:"🌸",r:"Tháng 1 hoặc 2 dương lịch",c:"#ffd3de,#ff6f91",s:"Lễ hội lớn nhất năm, dịp đoàn tụ gia đình và đón mùa xuân.",v:"Giao thừa, mâm ngũ quả, bánh chưng (miền Bắc) hoặc bánh tét (miền Nam), hoa đào, hoa mai, quất, lì xì đầu năm, chúc Tết họ hàng.",a:"Nhiều cửa hàng nghỉ vài ngày, vé xe và phòng khách sạn dễ kín, nên đặt trước. Chợ hoa Tết rất đáng đi.",w:"Hà Nội, Huế, Sài Gòn đều có không khí riêng. Hãy đi chợ hoa và phố đi bộ."},
+{n:"Tết Trung thu",e:"🏮",r:"Rằm tháng 8 âm lịch",c:"#ffe28a,#ff9a62",s:"Lễ hội của thiếu nhi với đèn lồng, múa lân, bánh trung thu.",v:"Rước đèn ông sao, múa lân, phá cỗ trông trăng, bánh nướng, bánh dẻo.",a:"Phố đông vui về chiều tối, nhớ giữ đồ cá nhân.",w:"Phố Hàng Mã (Hà Nội), phố cổ Hội An."},
+{n:"Đêm rằm Hội An",e:"🕯️",r:"Rằm hằng tháng",c:"#ffc2a8,#e8527a",s:"Phố cổ tắt đèn điện, thắp đèn lồng, thả hoa đăng trên sông.",v:"Đèn lồng nhiều màu, thả hoa đăng sông Hoài, trò chơi dân gian, biểu diễn đường phố.",a:"Nên đến sớm, mua vé tham quan phố cổ trước.",w:"Sông Hoài và các phố quanh chùa Cầu."},
+{n:"Giỗ Tổ Hùng Vương",e:"🏛️",r:"Mùng 10 tháng 3 âm lịch",c:"#b9f0d3,#1c7d58",s:"Ngày tưởng nhớ các vua Hùng, tổ tiên dựng nước.",v:"Lễ dâng hương, rước kiệu, hội đền với trò chơi dân gian, hát xoan.",a:"Rất đông, nên đi sớm hoặc đi ngày thường trước hội.",w:"Đền Hùng, Phú Thọ."},
+{n:"Lễ hội chùa Hương",e:"⛰️",r:"Từ tháng Giêng đến tháng 3 âm lịch",c:"#b7ecff,#3cc47c",s:"Hành trình hành hương đầu xuân, đi thuyền trên suối Yến.",v:"Đi đò giữa núi non, thăm động Hương Tích, cầu bình an, ngắm cảnh sông nước.",a:"Mang giày thoải mái vì có đoạn leo bậc, tránh ngày cao điểm.",w:"Mỹ Đức, Hà Nội."},
+{n:"Lễ hội Ok Om Bok",e:"🛶",r:"Rằm tháng 10 âm lịch",c:"#6b7fd7,#ffc531",s:"Lễ cúng trăng của người Khmer Nam Bộ, có đua ghe ngo.",v:"Thả đèn nước, thả đèn gió, cúng trăng, đua ghe ngo sôi nổi.",a:"Hỏi trước khi chụp ảnh nghi lễ, ăn mặc lịch sự khi vào chùa.",w:"Sóc Trăng, Trà Vinh, Cà Mau."}
+];
+const INFO=[
+{n:"Di chuyển",e:"🚆",r:"Trong và giữa các thành phố",c:"#b7ecff,#0aa6b7",s:"Có đủ phương tiện: máy bay, tàu hỏa, xe khách, xe ôm công nghệ.",v:"Máy bay nội địa nối nhanh Bắc – Trung – Nam. Tàu hỏa Bắc – Nam đi chậm nhưng ngắm cảnh đẹp. Xe giường nằm giá mềm. Trong phố có xe buýt, taxi, xe ôm công nghệ.",a:"Đặt vé tàu hoặc xe sớm vào dịp lễ. Băng qua đường: đi chậm và đều, xe sẽ tự tránh bạn.",w:"Nếu thuê xe máy, hãy có bằng lái phù hợp, đội mũ bảo hiểm và mua bảo hiểm."},
+{n:"Tiền và thanh toán",e:"💵",r:"Đồng Việt Nam (VND)",c:"#d9f7e0,#3cc47c",s:"Tiền mặt dùng nhiều, thẻ và ví điện tử phổ biến ở nơi lớn.",v:"Quán nhỏ, chợ, xe ôm thường dùng tiền mặt. Khách sạn, trung tâm thương mại nhận thẻ. Mã QR thanh toán rất phổ biến ở thành phố.",a:"Mang theo tiền lẻ, kiểm tra kỹ mệnh giá vì có nhiều tờ giống màu.",w:"Đổi tiền tại ngân hàng hoặc tiệm vàng uy tín, nên hỏi giá trước khi đi xe không đồng hồ."},
+{n:"SIM và internet",e:"📶",r:"Kết nối khi du lịch",c:"#e0d4ff,#7a6bd0",s:"SIM hoặc eSIM du lịch dễ mua, sóng tốt ở thành phố.",v:"Mua tại sân bay hoặc cửa hàng nhà mạng, cần hộ chiếu để đăng ký. Wi-Fi miễn phí có ở khách sạn, quán cà phê.",a:"Tải sẵn ứng dụng gọi xe, bản đồ ngoại tuyến và dịch.",w:"Vùng núi sâu như Hà Giang, Sa Pa có thể yếu sóng."},
+{n:"Sức khỏe và an toàn",e:"🩺",r:"Đi yên tâm hơn",c:"#ffd3de,#ff6f91",s:"Chuẩn bị nhỏ giúp chuyến đi nhẹ nhàng hơn.",v:"Uống nước đóng chai, mua bảo hiểm du lịch, mang kem chống nắng, áo mưa mỏng và thuốc cá nhân. Giữ kỹ điện thoại, túi xách nơi đông người.",a:"Số khẩn cấp: 113 (công an), 114 (cứu hỏa), 115 (cấp cứu).",w:"Nên kiểm tra khuyến cáo y tế mới nhất theo quốc tịch và hành trình."},
+{n:"Ăn mặc và đồ mang",e:"🎒",r:"Theo mùa và theo vùng",c:"#ffe28a,#ff9a62",s:"Quần áo thoáng nhẹ, thêm áo ấm nếu đi miền núi phía Bắc.",v:"Mùa hè mang đồ cotton mỏng, mũ nón. Mùa đông miền Bắc và vùng núi cần áo khoác. Vào chùa, lăng tẩm nên mặc kín vai và đầu gối.",a:"Giày dễ cởi vì thường phải cởi giày khi vào nhà hoặc đền chùa.",w:"Mang đầu chuyển ổ cắm, sạc dự phòng."},
+{n:"Visa và nhập cảnh",e:"🛂",r:"Tùy quốc tịch",c:"#c9f4c8,#0aa6b7",s:"Quy định thay đổi, nên kiểm tra nguồn chính thức.",v:"Một số quốc tịch được miễn thị thực với thời hạn nhất định, số khác có thể xin thị thực điện tử (e-visa). Hộ chiếu cần còn hạn.",a:"Đăng ký sớm và lưu bản sao giấy tờ trên điện thoại.",w:"Kiểm tra cổng thông tin chính thức của Việt Nam trước khi đặt vé."}
+];
+function mkCards(id,data,L){
+  const G=document.getElementById(id);
+  G.innerHTML=data.map(d=>'<article class="glass dish card"><div class="ph" style="background:linear-gradient(160deg,'+d.c+')">'+d.e+'<img src="'+IMG+slug(d.n)+'.jpg" alt="'+d.n+'" loading="lazy" onerror="this.remove()"></div><div class="tx"><small style="color:var(--lotus);font-weight:600">'+d.r+'</small><h3>'+d.n+'</h3><p>'+d.s+'</p><details><summary>Xem chi tiết</summary><dl><dt>'+L[0]+'</dt><dd>'+d.v+'</dd><dt>'+L[1]+'</dt><dd>'+d.a+'</dd><dt>'+L[2]+'</dt><dd>'+d.w+'</dd></dl></details></div></article>').join('');
+}
+mkCards('dishGrid',DISHES,['Có gì trong món','Cách ăn','Nên thử ở đâu']);
+mkCards('fesGrid',FES,['Hoạt động chính','Nên biết','Nơi đáng đến']);
+mkCards('infoGrid',INFO,['Cần biết','Mẹo','Lưu ý']);
+// Dữ liệu nghệ thuật & di sản (bấm để xem chi tiết)
+const ARTS=[
+{n:"Áo dài",e:"👘",c:"#ffd3de,#ff7e9d",t:"Hình thành từ thế kỷ 18, cách tân vào thập niên 1930",y:"Biểu tượng văn hóa quốc gia (chưa nằm trong danh sách của UNESCO)",p:"Cả nước; nổi tiếng ở Huế, Hà Nội, Hội An",
+ d:"Áo dài là trang phục truyền thống, được xem là biểu tượng của người con gái Việt Nam: thướt tha, kín đáo mà duyên dáng. Tiền thân là áo ngũ thân, phổ biến từ thời chúa Nguyễn Phúc Khoát (giữa thế kỷ 18). Thập niên 1930, họa sĩ Cát Tường cùng nhiều người khác cách tân thành kiểu áo ôm dáng như ngày nay.",
+ h:["Hai tà áo dài mặc cùng quần lụa, may đo theo từng dáng người","Áo dài trắng là đồng phục nữ sinh quen thuộc","Tà áo dài tím gắn với hình ảnh xứ Huế mộng mơ"],x:"May áo dài đo tại Hội An hoặc Hà Nội, rồi chụp ảnh ở phố cổ hoặc Đại Nội Huế."},
+{n:"Múa rối nước",e:"🎭",c:"#b7ecff,#1c8fa8",t:"Có từ khoảng hơn 1.000 năm; bia thời Lý (năm 1121) đã nhắc đến",y:"Di sản văn hóa phi vật thể quốc gia (chưa được UNESCO ghi danh)",p:"Đồng bằng Bắc Bộ; biểu diễn nhiều ở Hà Nội",
+ d:"Múa rối nước là loại hình nghệ thuật sân khấu dân gian truyền thống, ra đời từ nền văn minh lúa nước ở đồng bằng sông Hồng. Sân khấu là mặt nước ao hồ, nghệ nhân đứng ngập nước sau tấm mành, điều khiển con rối bằng sào và dây, kết hợp nhạc sống và hát văn, chèo.",
+ h:["Chú Tễu là nhân vật dẫn chuyện hóm hỉnh, quen thuộc","Tích diễn xoay quanh đời sống nông thôn: cấy lúa, chăn trâu, câu ếch, múa rồng, múa lân","Nhạc đệm có trống, sáo, đàn bầu"],x:"Xem tại các nhà hát múa rối ở Hà Nội. Buổi diễn ngắn và dễ hiểu ngay cả khi bạn không biết tiếng Việt."},
+{n:"Nhã nhạc cung đình Huế",e:"🎶",c:"#ffe28a,#c78a1a",t:"Có từ thời Lê (thế kỷ 15), thịnh vượng nhất dưới triều Nguyễn (1802–1945)",y:"UNESCO công bố Kiệt tác (2003), ghi danh Di sản văn hóa phi vật thể đại diện của nhân loại (2008)",p:"Huế",
+ d:"Nhã nhạc là thể loại âm nhạc cung đình trang trọng của triều Nguyễn, dùng trong các đại lễ như đăng quang, tế lễ, mừng thọ và tiếp sứ thần. Dàn nhạc có trống, kèn, đàn nguyệt, đàn tranh, sáo, đi cùng múa cung đình với y phục lộng lẫy.",
+ h:["Mỗi đại lễ có dàn nhạc và bài bản riêng","Gắn với không gian Đại Nội và lễ hội Festival Huế","Được xem là loại hình âm nhạc cung đình tiêu biểu của Việt Nam"],x:"Xem biểu diễn tại Duyệt Thị Đường (Đại Nội) hoặc nghe nhạc trên thuyền rồng sông Hương."},
+{n:"Quan họ Bắc Ninh",e:"🎤",c:"#c9f4c8,#3cc47c",t:"Hình thành từ nhiều thế kỷ trước, gắn với vùng Kinh Bắc",y:"UNESCO ghi danh năm 2009 (Di sản văn hóa phi vật thể đại diện của nhân loại)",p:"Bắc Ninh và một số vùng của Bắc Giang",
+ d:"Quan họ là lối hát giao duyên đối đáp giữa liền anh và liền chị, chủ yếu hát bằng giọng người, tình tứ và ý nhị. Các liền anh liền chị kết bạn quan họ, giữ lề lối ứng xử lịch sự, hát mời nước, mời trầu.",
+ h:["Trang phục: áo mớ ba mớ bảy, nón quai thao","Hát trong nhà, trên thuyền, ở sân đình","Hội Lim ngày 13 tháng Giêng âm lịch là lễ hội lớn nhất"],x:"Đến Bắc Ninh dịp hội Lim đầu xuân để nghe hát trực tiếp."},
+{n:"Ca trù",e:"🪕",c:"#e0d4ff,#7a6bd0",t:"Có từ khoảng thế kỷ 15",y:"UNESCO ghi danh năm 2009 (Danh sách cần bảo vệ khẩn cấp)",p:"Hà Nội và nhiều tỉnh Bắc Bộ",
+ d:"Ca trù, còn gọi là hát ả đào, là hình thức hát thơ có nhạc đệm, đề cao chất thơ và kỹ thuật luyến láy. Một buổi hát thường có ca nương hát và gõ phách, kép đàn đáy, quan viên đánh trống chầu để khen chê.",
+ h:["Ba nhạc cụ chính: đàn đáy, phách, trống chầu","Tiếng trống chầu là cách người nghe bày tỏ cảm xúc","Đang được bảo tồn và truyền dạy cho thế hệ trẻ"],x:"Nghe tại các câu lạc bộ ca trù ở Hà Nội."},
+{n:"Đờn ca tài tử",e:"🎸",c:"#ffc2d1,#ff9a62",t:"Hình thành cuối thế kỷ 19 ở Nam Bộ",y:"UNESCO ghi danh năm 2013",p:"Nam Bộ (miền Tây, TP.HCM)",
+ d:"Đờn ca tài tử là nghệ thuật đàn và ca của người dân Nam Bộ, mộc mạc, phóng khoáng, thường chơi tự nhiên bên hiên nhà, ghe thuyền hoặc đình làng. Từ đây hình thành các bài bản nổi tiếng, trong đó có vọng cổ.",
+ h:["Nhạc cụ: đàn kìm, đàn tranh, đàn cò, đàn bầu, guitar phím lõm","Chú trọng ngẫu hứng và cảm xúc người chơi","Nay còn được biểu diễn cho du khách trên sông nước"],x:"Nghe trên thuyền, ở vườn trái cây miền Tây như Cần Thơ, Bến Tre, hoặc đến Bạc Liêu."},
+{n:"Cồng chiêng Tây Nguyên",e:"🥁",c:"#ffd48a,#e8527a",t:"Truyền qua nhiều thế hệ, gắn với tín ngưỡng của người Tây Nguyên",y:"UNESCO công bố Kiệt tác (2005), ghi danh danh sách đại diện (2008)",p:"Kon Tum, Gia Lai, Đắk Lắk, Đắk Nông, Lâm Đồng",
+ d:"Không gian văn hóa cồng chiêng của các dân tộc như Ê Đê, Ba Na, Gia Rai, M’Nông, Cơ Ho. Tiếng chiêng là cầu nối giữa con người với thần linh, vang lên trong lễ cúng, mừng lúa mới, cưới hỏi, tang lễ.",
+ h:["Mỗi dàn chiêng gồm nhiều người, mỗi người đánh một chiếc","Chiêng làm bằng hợp kim đồng, được xem là tài sản quý","Thường diễn quanh lửa trại, nhà rông, nhà dài"],x:"Tham gia lễ hội ở Buôn Ma Thuột, Pleiku, Kon Tum hoặc ghé buôn làng."},
+{n:"Gốm Bát Tràng",e:"🏺",c:"#ffe9a8,#e8a15a",t:"Làng nghề đã tồn tại nhiều thế kỷ",y:"Làng nghề truyền thống nổi tiếng",p:"Gia Lâm, Hà Nội, bên sông Hồng",
+ d:"Bát Tràng là làng gốm lâu đời bên sông Hồng, nổi tiếng với bình, bát, đĩa, ấm chén làm thủ công, nhiều loại men như men lam, men rạn. Du khách có thể xem các công đoạn từ nhồi đất đến nung.",
+ h:["Mua đồ gốm làm quà lưu niệm","Tham quan xưởng và lò nung truyền thống","Chợ gốm bán nhiều mẫu mã"],x:"Tự tay nặn gốm ở xưởng trải nghiệm; đi nửa ngày từ trung tâm Hà Nội."}
+];
+const HERS=[
+{n:"Vịnh Hạ Long",e:"⛵",c:"#7fe0ea,#0b5a74",t:"Đảo đá vôi hình thành qua hàng trăm triệu năm",y:"1994 (giá trị cảnh quan); 2000 (giá trị địa chất)",p:"Quảng Ninh, miền Bắc",
+ d:"Gần 2.000 đảo đá vôi nhô lên từ làn nước xanh ngọc, tạo nên cảnh quan hùng vĩ với nhiều hang động và làng chài nổi. Đây là di sản thiên nhiên đầu tiên của Việt Nam được UNESCO công nhận.",
+ h:["Hang Sửng Sốt, đảo Ti Tốp, làng chài Cửa Vạn","Ngắm bình minh và hoàng hôn trên vịnh","Hoạt động: du thuyền, chèo kayak, tắm biển"],x:"Đi du thuyền 2 ngày 1 đêm; tránh mùa mưa bão."},
+{n:"Phong Nha – Kẻ Bàng",e:"🔦",c:"#6b7fd7,#1c2a6b",t:"Một trong những vùng núi đá vôi cổ nhất châu Á, hình thành từ hàng trăm triệu năm",y:"2003 (giá trị địa chất); mở rộng ghi danh về đa dạng sinh học năm 2015",p:"Quảng Bình, miền Trung",
+ d:"Vương quốc hang động với hơn trăm hang lớn nhỏ, có sông ngầm và thạch nhũ kỳ vĩ. Sơn Đoòng, hang động tự nhiên lớn nhất thế giới theo nhiều ghi nhận, được công bố rộng rãi năm 2009.",
+ h:["Động Phong Nha đi thuyền trên sông ngầm","Động Thiên Đường với thạch nhũ rực rỡ","Sơn Đoòng cần đăng ký tour chuyên biệt, giới hạn người"],x:"Đi tour hang động trong ngày hoặc trekking cùng hướng dẫn viên địa phương."},
+{n:"Quần thể danh thắng Tràng An",e:"🛶",c:"#b9f0d3,#1c7d58",t:"Cố đô Hoa Lư là kinh đô nhà Đinh, Tiền Lê (thế kỷ 10)",y:"2014 (di sản hỗn hợp văn hóa và thiên nhiên đầu tiên của Việt Nam)",p:"Ninh Bình, miền Bắc",
+ d:"Nơi núi đá vôi, sông, hang xuyên thủy và đồng lúa hòa quyện, gắn với cố đô Hoa Lư. Du khách ngồi thuyền chèo tay, len qua những hang động mát lạnh.",
+ h:["Đi thuyền qua hệ thống hang xuyên thủy","Tam Cốc – Bích Động, chùa Bái Đính ở gần","Đền vua Đinh, vua Lê trong khu Hoa Lư"],x:"Đi buổi sáng sớm để tránh đông và nắng."},
+{n:"Hoàng thành Thăng Long",e:"🏯",c:"#ffd48a,#c2386a",t:"Dấu tích nhiều triều đại: Lý, Trần, Lê, Nguyễn",y:"2010 (dịp kỷ niệm 1.000 năm Thăng Long – Hà Nội)",p:"Hà Nội",
+ d:"Trung tâm quyền lực của Việt Nam qua nhiều thế kỷ. Ngày nay du khách có thể thấy Đoan Môn, Cột cờ Hà Nội, khu khảo cổ 18 Hoàng Diệu với những tầng văn hóa chồng lên nhau.",
+ h:["Cột cờ Hà Nội, Đoan Môn, điện Kính Thiên","Khu khảo cổ 18 Hoàng Diệu","Gần Lăng Bác, Quảng trường Ba Đình"],x:"Kết hợp tham quan buổi sáng với Văn Miếu – Quốc Tử Giám."},
+{n:"Thành nhà Hồ",e:"🧱",c:"#e6d2b0,#8a6b3a",t:"Xây năm 1397 dưới triều Hồ",y:"2011",p:"Vĩnh Lộc, Thanh Hóa",
+ d:"Kinh đô của nhà Hồ do Hồ Quý Ly dời về, nổi bật với tường thành xây bằng những khối đá lớn ghép khít, thể hiện kỹ thuật xây dựng độc đáo của Đông Nam Á.",
+ h:["Bốn cổng thành bằng đá, cổng Nam lớn nhất","Có những khối đá rất lớn, nặng hàng chục tấn","Nằm giữa cánh đồng yên bình"],x:"Phù hợp người thích lịch sử, đi trong ngày từ Ninh Bình hoặc Thanh Hóa."},
+{n:"Quần thể di tích Cố đô Huế",e:"👑",c:"#ffe28a,#c78a1a",t:"Kinh đô triều Nguyễn từ 1802 đến 1945",y:"1993 (di sản văn hóa đầu tiên của Việt Nam)",p:"Thừa Thiên Huế, miền Trung",
+ d:"Gồm Kinh thành, Hoàng thành, Tử Cấm thành cùng hệ thống lăng tẩm của các vua Nguyễn. Kiến trúc hài hòa với sông Hương, núi Ngự Bình, tiêu biểu cho phong thủy phương Đông.",
+ h:["Đại Nội, Ngọ Môn, điện Thái Hòa","Lăng Minh Mạng, Tự Đức, Khải Định","Chùa Thiên Mụ bên sông Hương"],x:"Dành ít nhất 1 ngày; thuê xe đạp hoặc đi thuyền rồng sông Hương."},
+{n:"Phố cổ Hội An",e:"🏮",c:"#ffc2a8,#e8527a",t:"Thương cảng quốc tế sầm uất thế kỷ 15–19",y:"1999",p:"Quảng Nam, miền Trung",
+ d:"Hội An giữ nguyên nét kiến trúc đô thị cổ, nơi các thương nhân Việt, Hoa, Nhật cùng sinh sống. Nhà gỗ, hội quán, chùa Cầu nằm bên dòng sông Hoài, rực rỡ đèn lồng về đêm.",
+ h:["Chùa Cầu, nhà cổ Tấn Ký, các hội quán","Đêm rằm: tắt đèn điện, thả hoa đăng","Làng rau Trà Quế, làng gốm Thanh Hà gần đó"],x:"Đi sớm tránh đông; mua vé tham quan để vào các điểm trong phố cổ."},
+{n:"Thánh địa Mỹ Sơn",e:"🛕",c:"#ffd3b0,#a0522d",t:"Từ thế kỷ 4 đến 13, thời vương quốc Chăm Pa",y:"1999",p:"Duy Xuyên, Quảng Nam",
+ d:"Tổ hợp đền tháp Hindu giáo của người Chăm nằm trong thung lũng rừng, thờ thần Shiva và các vị vua được tôn thần. Nhiều công trình bị hư hại trong chiến tranh, nay đang được bảo tồn.",
+ h:["Gạch nung xây khít, nhiều hoa văn tinh xảo","Có biểu diễn múa Chăm cho du khách","Không khí tĩnh lặng giữa rừng núi"],x:"Đi buổi sáng sớm, kết hợp tham quan Hội An (cách khoảng 40 km)."}
+];
+function mkTabs(tabs,panel,data){
+  const T=document.getElementById(tabs),P=document.getElementById(panel);
+  const show=i=>{
+    const a=data[i];
+    [...T.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    P.innerHTML='<div class="pic" style="background:linear-gradient(160deg,'+a.c+')">'+a.e+'<img src="'+IMG+slug(a.n)+'.jpg" alt="'+a.n+'" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>'+a.n+'</h3><dl class="meta"><div><dt>Thời gian</dt><dd>'+a.t+'</dd></div><div><dt>Công nhận</dt><dd>'+a.y+'</dd></div><div><dt>Ở đâu</dt><dd>'+a.p+'</dd></div></dl><p class="d">'+a.d+'</p><h4>Điểm nổi bật</h4><ul>'+a.h.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="go"><b>Trải nghiệm:</b> '+a.x+'</div></div>';
+  };
+  data.forEach((a,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=a.e+' '+a.n;b.addEventListener('click',()=>show(i));T.appendChild(b)});
+  show(0);
+}
+mkTabs('artTabs','artPanel',ARTS);
+mkTabs('herTabs','herPanel',HERS);
+
+// Giao diện sáng/tối
+const root=document.documentElement,tb=document.getElementById('theme');
+const dark=()=>root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
+const sync=()=>tb.textContent=dark()?'☀️':'🌙';
+tb.addEventListener('click',()=>{root.dataset.theme=dark()?'light':'dark';sync()});
+sync();
+</script>
+</body>
+</html>
